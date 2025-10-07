@@ -4,10 +4,6 @@ import { useAppDispatch, useAppSelector } from './redux';
 import { operatorsApi } from '../api/operators';
 import { MergedOperator } from '../types';
 import {
-  setOperators,
-  setAddons,
-  setLoading,
-  setError,
   setSearchTerm,
   setSortField,
   setSortDirection
@@ -30,26 +26,6 @@ export const useOperatorsWithRedux = () => {
     queryFn: operatorsApi.getOperatorAddons,
   });
 
-  React.useEffect(() => {
-    if (operators) {
-      dispatch(setOperators(operators));
-    }
-  }, [operators, dispatch]);
-
-  React.useEffect(() => {
-    if (addons) {
-      dispatch(setAddons(addons));
-    }
-  }, [addons, dispatch]);
-
-  React.useEffect(() => {
-    dispatch(setLoading(operatorsLoading || addonsLoading));
-  }, [operatorsLoading, addonsLoading, dispatch]);
-
-  React.useEffect(() => {
-    const errorMessage = operatorsError?.message || addonsError?.message || null;
-    dispatch(setError(errorMessage));
-  }, [operatorsError, addonsError, dispatch]);
 
   const mergedData: MergedOperator[] = React.useMemo(() => {
     if (!Array.isArray(operators) || !Array.isArray(addons)) {

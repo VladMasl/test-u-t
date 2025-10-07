@@ -1,6 +1,5 @@
 import React from 'react';
 import { ThemeProvider as MuiThemeProvider } from '@mui/material/styles';
-import { ThemeProvider as StyledThemeProvider } from 'styled-components';
 import { CssBaseline, Container, Typography } from '@mui/material';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Provider } from 'react-redux';
@@ -16,7 +15,6 @@ const AppContent: React.FC = () => {
       <Typography variant="h3" component="h1" gutterBottom sx={{ mb: 3, color: 'text.primary' }}>
         Оператори
       </Typography>
-      
       <OperatorsTableHybrid />
     </Container>
   );
@@ -27,10 +25,8 @@ const App: React.FC = () => {
     <Provider store={store}>
       <QueryClientProvider client={queryClient}>
         <MuiThemeProvider theme={lightTheme}>
-          <StyledThemeProvider theme={lightTheme}>
-            <CssBaseline />
-            <AppContent />
-          </StyledThemeProvider>
+          <CssBaseline />
+          <AppContent />
         </MuiThemeProvider>
       </QueryClientProvider>
     </Provider>

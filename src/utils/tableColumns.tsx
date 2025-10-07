@@ -1,8 +1,9 @@
 import React from 'react';
-import styled from 'styled-components';
+import styled from '@emotion/styled';
 import { Avatar, Checkbox, Typography, Box } from '@mui/material';
 import { MergedOperator } from '../types';
 import { formatDate, getAllFieldNames, BASE_COLUMN_IDS } from './';
+import { colors } from '../theme/theme';
 
 export interface TableColumn {
   id: string;
@@ -56,7 +57,7 @@ export const createTableColumns = (operators: MergedOperator[]): TableColumn[] =
           checked={operator.isWorking}
           disabled
           sx={{
-            '&.Mui-checked': { color: '#F04259' },
+            '&.Mui-checked': { color: colors.red },
           }}
         />
       ),
@@ -88,11 +89,6 @@ export const createTableColumns = (operators: MergedOperator[]): TableColumn[] =
   return [...baseColumns, ...dynamicColumns];
 };
 
-/**
- * Проверяет, является ли колонка базовой (не динамической)
- * @param columnId - ID колонки
- * @returns true если колонка базовая
- */
 export const isBaseColumn = (columnId: string): boolean => {
   return BASE_COLUMN_IDS.includes(columnId);
 };
