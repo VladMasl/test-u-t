@@ -26,6 +26,7 @@ export const createTableColumns = (operators: MergedOperator[]): TableColumn[] =
     {
       id: 'id',
       label: '#',
+      sortable: true,
       width: 60,
       render: (operator) => operator.id,
     },
